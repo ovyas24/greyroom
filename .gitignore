@@ -1,0 +1,21 @@
+# Build output
+/build/
+/build-*/
+/out/
+
+# Qt tooling
+/.qt/
+*.qmlc
+*.jsc
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Local runtime data
+*.greyroom.json.tmp
+*.partial
+

@@ -17,6 +17,10 @@ Issue bodies should follow the framing requirements in
 `docs/DEVELOPMENT_PROCESS.md`: problem, outcome, non-goals, acceptance criteria,
 affected areas, and documentation/changelog impact.
 
+If the owner has explicitly kept a change local and has not authorized external
+tracker writes, use a document under `docs/specs/` temporarily. Link it from
+the pull request when the change is eventually published.
+
 Pull requests are not treated as new feature requests. A pull request should
 link an existing issue or explain why no issue was needed.
 

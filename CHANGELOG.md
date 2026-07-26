@@ -9,6 +9,15 @@ and releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Working folder-first POC for supported raster and camera RAW files.
+- Non-destructive linear-sRGB exposure editing with portable, versioned
+  `.greyroom.json` sidecars.
+- Atomic JPEG, PNG, and TIFF export using the same adjustment implementation as
+  preview, refusing original-path aliases and all existing destinations.
+- Corrupt-sidecar recovery that preserves the original sidecar bytes before
+  replacement.
+- Automated document and image-engine behavior tests plus an optional external
+  RAW-file smoke test.
 - Initial Qt 6 Quick/QML application shell with a native folder picker.
 - C++20 and CMake project foundation.
 - Product roadmap and first-party Darkroom research.

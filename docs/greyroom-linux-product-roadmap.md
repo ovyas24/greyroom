@@ -171,6 +171,14 @@ project, each phase ends with a usable workflow and an explicit exit test.
 **Outcome:** Prove that the RAW engine, file, edit, preview, and export model is
 safe before designing the full application around it.
 
+**POC checkpoint (2026-07-26):** The decoder-only LibRaw baseline is now
+implemented through KDE's Qt RAW plugin. It proves folder opening, one exposure
+edit, versioned sidecars, immutable-original guards, shared preview/export
+adjustments, corrupt-sidecar recovery, and atomic export on generated PNG and a
+public DNG. Phase 0 remains open: the mature-engine comparison, camera-specific
+reference set, color pipeline, caching/latency work, and RawTherapee or
+darktable integration are not complete.
+
 Build:
 
 - A reference set of the user's real JPEG, PNG, TIFF, and RAW files from every

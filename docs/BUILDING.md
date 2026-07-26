@@ -11,12 +11,14 @@ automation or by a maintainer.
 Install the initial application-shell dependencies on Arch/CachyOS:
 
 ```bash
-sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-declarative
+sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-declarative \
+    qt6-imageformats kimageformats libraw
 ```
 
-The RAW-engine spike will add dependencies separately after the engine choice
-has been validated. Do not install or vendor the full RawTherapee dependency
-tree merely to satisfy the application-shell build.
+`qt6-imageformats` supplies additional raster encoders such as TIFF.
+`kimageformats` supplies the Qt RAW image plugin, and `libraw` provides its
+camera-file decoding backend. These are POC runtime dependencies; they are not
+the final mature RAW-engine selection.
 
 ## Configure
 
@@ -36,6 +38,12 @@ cmake --build build
 ./build/greyroom
 ```
 
+Open a folder immediately:
+
+```bash
+./build/greyroom /path/to/photos
+```
+
 ## Check
 
 ```bash
@@ -44,6 +52,16 @@ cmake --build build
 
 The check script configures a clean build directory, compiles the project, and
 runs all registered tests. It does not launch the graphical application.
+
+To include a real camera RAW file in the image-engine test:
+
+```bash
+GREYROOM_RAW_SAMPLE=/path/to/camera-file.dng ./scripts/check.sh
+```
+
+The sample remains outside the repository. The test decodes it, renders an
+exposure-adjusted preview, exports a PNG into a temporary directory, and
+confirms the original bytes did not change.
 
 Completed verification runs are recorded under `docs/verification/`. These
 records describe the exact environment and results; the commands are

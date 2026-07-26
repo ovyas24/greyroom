@@ -13,7 +13,7 @@ release records evolve together.
 | Current user-visible changes | `CHANGELOG.md` → `Unreleased` |
 | Build and verification commands | `docs/BUILDING.md` |
 | Contribution requirements | `CONTRIBUTING.md` |
-| Planned unit of work | GitHub issue, or a pre-publication bootstrap record, with acceptance criteria |
+| Planned unit of work | GitHub issue, or an owner-approved local spec, with acceptance criteria |
 
 If code and documentation disagree, the change is incomplete.
 
@@ -32,10 +32,10 @@ Create or select a GitHub issue containing:
 
 Prefer a thin vertical slice that ends in observable value.
 
-Before the repository's GitHub workflow is available, a bootstrap change may
-record the same information in a dated file under `docs/verification/`. This
-exception is only for repository setup; normal feature and bug work uses an
-issue.
+When the owner explicitly keeps work local and has not authorized issue-tracker
+writes, record the same information under `docs/specs/`. Link that spec when
+the work is later published. Externally coordinated feature and bug work uses a
+GitHub issue.
 
 ### 2. Confirm test seams
 
@@ -118,8 +118,9 @@ Address blocking findings before commit.
 
 Use an imperative commit subject and keep the commit focused. Push the branch
 and open a pull request using the repository template. Link the issue and state
-the exact verification performed. A pre-publication bootstrap instead links
-its dated verification record.
+the exact verification performed. Owner-approved local work instead links its
+specification and dated verification record in the commit or later pull
+request.
 
 ## Definition of done
 

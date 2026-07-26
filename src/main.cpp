@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app_controller.h"
+#include "preview_image_provider.h"
 
 #include <QGuiApplication>
+#include <QFileInfo>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQmlError>
@@ -17,8 +19,13 @@ int main(int argc, char* argv[])
     QGuiApplication::setOrganizationName(QStringLiteral("Greyroom"));
     QGuiApplication::setApplicationVersion(QStringLiteral(GREYROOM_VERSION));
 
-    AppController controller;
     QQmlApplicationEngine engine;
+    auto* previewProvider = new PreviewImageProvider;
+    engine.addImageProvider(
+        QStringLiteral("greyroom-preview"),
+        previewProvider
+    );
+    AppController controller(previewProvider);
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::warnings,
@@ -34,6 +41,17 @@ int main(int argc, char* argv[])
         QStringLiteral("AppController"),
         &controller
     );
+
+    if (argc > 1) {
+        const QFileInfo startupFolder(
+            QString::fromLocal8Bit(argv[1])
+        );
+        if (startupFolder.isDir()) {
+            controller.openFolder(
+                QUrl::fromLocalFile(startupFolder.absoluteFilePath())
+            );
+        }
+    }
 
     QObject::connect(
         &engine,
